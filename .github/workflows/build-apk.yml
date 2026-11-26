@@ -1,0 +1,94 @@
+name: Compilar APK firmada - Traductor Offline
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# ATENCION: este archivo contiene tu clave de firma (keystore + contrasenas).
+# Usalo SOLO en un repositorio PRIVADO. Si el repo fuera publico, cualquiera podria firmar apps como tu.
+env:
+  KEYSTORE_BASE64: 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
+  KEYSTORE_PASSWORD: qRiqkAWRrsdZAcART9qI
+  KEY_ALIAS: apklis
+  KEY_PASSWORD: qRiqkAWRrsdZAcART9qI
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Localizar el proyecto (archivos sueltos o .zip en la raiz)
+        run: |
+          set -e
+          if [ -f settings.gradle ]; then
+            DIR="$GITHUB_WORKSPACE"
+            echo "Proyecto en la raiz del repositorio"
+          else
+            ZIP=$(ls -1 *.zip 2>/dev/null | head -n 1 || true)
+            if [ -z "$ZIP" ]; then
+              echo "No hay settings.gradle ni ningun .zip en la raiz del repositorio"
+              exit 1
+            fi
+            echo "Usando $ZIP"
+            mkdir -p "$RUNNER_TEMP/proj"
+            unzip -q -o "$ZIP" -d "$RUNNER_TEMP/proj"
+            SETTINGS=$(find "$RUNNER_TEMP/proj" -maxdepth 3 -name settings.gradle | head -n 1)
+            if [ -z "$SETTINGS" ]; then
+              echo "El zip no contiene settings.gradle"
+              exit 1
+            fi
+            DIR=$(dirname "$SETTINGS")
+            echo "Proyecto en $DIR"
+          fi
+          echo "PROJECT_DIR=$DIR" >> "$GITHUB_ENV"
+
+      - name: Instalar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Aceptar licencias del Android SDK
+        run: |
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          mkdir -p "$SDK/licenses"
+          printf "\n24333f8a63b6825ea9c5514f83c2829b004d1fee\n8933bad161af4178b1185d1a37fbf41ea5269c55\nd56f5187479451eabf01fb78af6dfcb131a6481e\n84831b9409646a918e30573bab4c9c91346d8abd\n" > "$SDK/licenses/android-sdk-license"
+          printf "\n84831b9409646a918e30573bab4c9c91346d8abd\n" > "$SDK/licenses/android-sdk-preview-license"
+
+      - name: Preparar Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Preparar y comprobar la firma
+        run: |
+          set -e
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          keytool -list -keystore "$RUNNER_TEMP/release.jks" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" > /dev/null
+          echo "KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          echo "Keystore valido, alias $KEY_ALIAS encontrado"
+
+      - name: Compilar APK release firmada
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Verificar firma de la APK
+        continue-on-error: true
+        run: |
+          APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)
+          "$APKSIGNER" verify --verbose --print-certs "$PROJECT_DIR"/app/build/outputs/apk/release/*.apk | head -n 12
+
+      - name: Subir APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: TraductorOffline-APK-firmada
+          path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
